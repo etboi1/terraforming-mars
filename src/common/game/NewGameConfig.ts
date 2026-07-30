@@ -7,12 +7,14 @@ import {RandomMAOptionType} from '../ma/RandomMAOptionType';
 import {AgendaStyle} from '../turmoil/Types';
 import {GameId} from '../Types';
 import {Expansion} from '../cards/GameModule';
+import {BotType} from '../bots/BotType';
 
 export type BoardNameType = BoardName | RandomBoardOption;
 
 export interface NewPlayerModel {
   name: string;
   color: Color;
+  botType: BotType;
   beginner: boolean;
   handicap: number;
   first: boolean;

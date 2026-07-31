@@ -464,6 +464,14 @@
                                               </template>
                                           </div>
                                           <div>
+                                              <label class="form-label">
+                                                <select class="form-select" v-model="newPlayer.botType">
+                                                  <option :value="PLAYER_BOT_OPTIONS[0]">Heuristic Bot (Faster, Easier)</option>
+                                                  <option :value="PLAYER_BOT_OPTIONS[1]">MCTS Bot (Slower, Harder)</option>
+                                                  <option :value="undefined">Human</option>
+                                                </select>
+                                              </label>
+
                                               <!-- <template v-if="beginnerOption"> -->
                                                   <label v-if="isBeginnerToggleEnabled()" class="form-switch form-inline create-game-beginner-option-label">
                                                       <input type="checkbox" v-model="newPlayer.beginner">
@@ -573,6 +581,7 @@ import * as constants from '@/common/constants';
 import {defineComponent, nextTick} from 'vue';
 import {Color, PLAYER_COLORS} from '@/common/Color';
 import {BoardName} from '@/common/boards/BoardName';
+import {PLAYER_BOT_OPTIONS} from '@/common/bots/BotType';
 import {RandomBoardOption} from '@/common/boards/RandomBoardOption';
 import {CardName} from '@/common/cards/CardName';
 import CeosFilter from '@/client/components/create/CeosFilter.vue';
@@ -699,6 +708,9 @@ export default defineComponent({
     },
     PLAYER_COLORS(): typeof PLAYER_COLORS {
       return PLAYER_COLORS;
+    },
+    PLAYER_BOT_OPTIONS(): typeof PLAYER_BOT_OPTIONS {
+      return PLAYER_BOT_OPTIONS;
     },
     boards() {
       return [

@@ -79,6 +79,7 @@ import {AlliedParty} from '../common/turmoil/Types';
 import {PlayedCards} from './cards/PlayedCards';
 import {From} from './logs/From';
 import {SelectStandardProjectToPlay} from './inputs/SelectStandardProjectToPlay';
+import { BotType } from '@/common/bots/BotType';
 
 const THROW_STATE_ERRORS = Boolean(process.env.THROW_STATE_ERRORS);
 const DEFAULT_GLOBAL_PARAMETER_STEPS = {
@@ -250,6 +251,7 @@ export class Player implements IPlayer {
   constructor(
     public name: string,
     public color: Color,
+    public botType: BotType | undefined,
     public beginner: boolean,
     public handicap: number = 0,
     id: PlayerId) {
@@ -1834,6 +1836,7 @@ export class Player implements IPlayer {
 
       name: this.name,
       color: this.color,
+      botType: this.botType,
       beginner: this.beginner,
       handicap: this.handicap,
       timer: this.timer.serialize(),
@@ -1856,7 +1859,7 @@ export class Player implements IPlayer {
   }
 
   public static deserialize(d: SerializedPlayer): Player {
-    const player = new Player(d.name, d.color, d.beginner, Number(d.handicap), d.id);
+    const player = new Player(d.name, d.color, d.botType, d.beginner, Number(d.handicap), d.id);
 
     player.actionsTakenThisGame = d.actionsTakenThisGame;
     player.actionsThisGeneration = new Set(d.actionsThisGeneration);

@@ -14,7 +14,7 @@ export type BoardNameType = BoardName | RandomBoardOption;
 export interface NewPlayerModel {
   name: string;
   color: Color;
-  botType: BotType;
+  botType: BotType | undefined;
   beginner: boolean;
   handicap: number;
   first: boolean;

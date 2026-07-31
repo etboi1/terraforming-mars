@@ -36,6 +36,7 @@ import {PlayedCards} from './cards/PlayedCards';
 import {From} from './logs/From';
 import {Tag} from '../common/cards/Tag';
 import {SelectStandardProjectToPlay} from './inputs/SelectStandardProjectToPlay';
+import { BotType } from '@/common/bots/BotType';
 
 /**
  * Represents additional costs a player must pay to execute an action.
@@ -65,6 +66,7 @@ export interface IPlayer {
   readonly id: PlayerId;
   name: string;
   color: Color;
+  botType: BotType | undefined;
   beginner: boolean;
   handicap: number;
 
